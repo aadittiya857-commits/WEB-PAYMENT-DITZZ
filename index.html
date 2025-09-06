@@ -661,4 +661,149 @@
             <div class="payment-method" data-number="087752753740">
                 <img src="https://files.catbox.moe/lubdai.png" alt="GoPay" class="payment-logo">
                 <div class="payment-name">GoPay</div>
-                <div class="payment-number
+                <div class="payment-number">087752753740</div>
+            </div>
+        </div>
+      <!-- About Page -->
+        <div class="about-container" id="aboutContainer">
+            <div class="close-about" id="closeAbout">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="about-content">
+                <h2 class="about-title">Tentang Saya</h2>
+                
+                <p class="about-text">
+                    Halo! Saya <span class="about-highlight">Ditzzoffc</span>, seorang developer dengan passion di bidang pengembangan web dan aplikasi. Saya memiliki pengalaman lebih dari 5 tahun dalam dunia pemrograman dan terus mengembangkan skill untuk menghadirkan solusi digital yang kreatif dan inovatif.
+                </p>
+                
+                <p class="about-text">
+                    Saya menguasai berbagai teknologi web modern termasuk <span class="about-highlight">HTML5, CSS3, JavaScript, React, Node.js, dan PHP</span>. Selain itu, saya juga memiliki keahlian dalam pengembangan aplikasi mobile menggunakan React Native dan Flutter. Saya selalu tertarik untuk mempelajari teknologi terbaru dan menerapkannya dalam proyek-proyek yang saya kerjakan.
+                </p>
+                
+                <p class="about-text">
+                    Sebagai seorang full-stack developer, saya dapat menangani semua aspek pengembangan, mulai dari front-end yang user-friendly hingga back-end yang robust dan scalable. Saya percaya bahwa sebuah aplikasi yang baik tidak hanya memiliki tampilan yang menarik tetapi juga fungsionalitas yang mumpuni dan pengalaman pengguna yang optimal.
+                </p>
+                
+                <p class="about-text">
+                    Beberapa project yang pernah saya kembangkan antara lain sistem e-commerce, aplikasi manajemen inventory, platform pembelajaran online, dan berbagai aplikasi custom sesuai kebutuhan klien. Saya selalu berusaha untuk memberikan hasil terbaik dan memastikan setiap project diselesaikan dengan tepat waktu dan sesuai ekspektasi.
+                </p>
+                
+                <p class="about-text">
+                    Selain coding, saya juga memiliki minat dalam UI/UX design yang membuat saya dapat menciptakan antarmuka yang tidak hanya fungsional tetapi juga estetik dan mudah digunakan. Saya percaya bahwa detail kecil dapat membuat perbedaan besar dalam pengalaman pengguna.
+                </p>
+                
+                <p class="about-text">
+                    Saya selalu terbuka untuk kolaborasi dan proyek-proyek baru. Jika Anda memiliki ide atau kebutuhan pengembangan software, jangan ragu untuk menghubungi saya. Mari kita wujudkan ide Anda menjadi kenyataan!
+                </p>
+                
+                <p class="about-text">
+                    Terima kasih telah mengunjungi halaman payment saya, anda mau buat website semacam nya tapi ga bisa coding? order di ditzzoffc aja murah meriah dan harga terjangkau telegram saya t.me/DitzzOfficiall
+                </p>
+                
+                <a href="https://t.me/DitzzOfficiall?text=halo%20bang%20ditzz,%20saya%20berminat%20mau%20order%20jasa%20bikin%20web%20kamu/murid%20website" class="telegram-btn" target="_blank">
+                    <i class="fab fa-telegram"></i> Hubungi via Telegram
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const loadingProgress = document.getElementById('loadingProgress');
+            const paymentContainer = document.getElementById('paymentContainer');
+            const copyNotification = document.getElementById('copyNotification');
+            const menuBtn = document.getElementById('menuBtn');
+            const aboutContainer = document.getElementById('aboutContainer');
+            const closeAbout = document.getElementById('closeAbout');
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const starsBackground = document.getElementById('starsBackground');
+            
+            // Create stars
+            createStars();
+            
+            // Simulate loading process
+            let progress = 0;
+            const loadingInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(loadingInterval);
+                    
+                    // Hide loading screen and show payment page after loading completes
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                            paymentContainer.style.display = 'block';
+                        }, 800);
+                    }, 500);
+                }
+                loadingProgress.style.width = `${progress}%`;
+            }, 300);
+            
+            // Fungsi untuk menyalin nomor payment
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    const number = this.getAttribute('data-number');
+                    copyToClipboard(number);
+                    
+                    // Tampilkan notifikasi
+                    copyNotification.style.display = 'block';
+                    setTimeout(() => {
+                        copyNotification.style.display = 'none';
+                    }, 2000);
+                });
+            });
+            
+            // Fungsi untuk menyalin teks ke clipboard
+            function copyToClipboard(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+            
+            // Toggle menu about
+            menuBtn.addEventListener('click', function() {
+                aboutContainer.style.display = 'block';
+            });
+            
+            // Tutup menu about
+            closeAbout.addEventListener('click', function() {
+                aboutContainer.style.display = 'none';
+            });
+            
+            function createStars() {
+                const starsCount = 200;
+                
+                for (let i = 0; i < starsCount; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('star');
+                    
+                    // Random properties
+                    const size = Math.random() * 3 + 1;
+                    const posX = Math.random() * 100;
+                    const posY = Math.random() * 100;
+                    const delay = Math.random() * 5;
+                    const duration = Math.random() * 3 + 3;
+                    
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.left = `${posX}vw`;
+                    star.style.top = `${posY}vh`;
+                    star.style.animationDelay = `${delay}s`;
+                    star.style.animationDuration = `${duration}s`;
+                    star.style.opacity = Math.random() * 0.5 + 0.1;
+                    
+                    starsBackground.appendChild(star);
+                }
+            }
+        });
+    </script>
+</body>
+   </html>
+                    
